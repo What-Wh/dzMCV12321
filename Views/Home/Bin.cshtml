@@ -1,0 +1,44 @@
+﻿@inject IHttpContextAccessor HttpContextAccessor
+@model HomeVM
+
+@if (HttpContextAccessor.HttpContext.Session.CartItems().Count() > 0)
+{
+    <div class="d-flex">
+        <h1 class="flex-grow-1">@ViewData["Title"]</h1>
+    </div>
+
+    <div>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Category</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var product in Model.Products)
+                {
+                    @foreach(var b in HttpContextAccessor.HttpContext.Session.CartItems())
+                    {
+                        @if(product.Id == b.ProductId)
+                        {
+                            <tr>
+                                <td>@product.Id</td>
+                                <td>@product.Name</td>
+                                <td>@product.Catagory?.Name</td>
+                                <td class="text-end">
+                                    <a asp-action="RemoveFromCart" asp-route-productId="@product.Id" class="btn btn-success m-1">Видалити з кошика</a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <h1>Кошик пустий</h1>
+}
